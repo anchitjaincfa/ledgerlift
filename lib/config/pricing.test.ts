@@ -1,0 +1,3 @@
+import {describe,expect,it} from "vitest";
+import {PRICING} from "./pricing";
+describe("pilot pricing configuration",()=>{it("pins the published Managed Recovery and Self-File terms",()=>{expect(PRICING.managedRecoveryBps).toBe(2000);expect(PRICING.selfFilePacketUsd).toBe(49);expect(PRICING.selfFileMonthlyUsd).toBe(99)});it("keeps attribution and reversal windows explicit",()=>{expect(PRICING.attributionMonthsAfterClosure).toBeGreaterThan(0);expect(PRICING.attributionMaximumMonthsAfterFiling).toBeGreaterThanOrEqual(PRICING.attributionMonthsAfterClosure);expect(PRICING.reversalCreditMonths).toBeGreaterThan(0)})});

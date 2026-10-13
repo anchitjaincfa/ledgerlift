@@ -1,0 +1,3 @@
+import Link from "next/link";
+import {MARKETING_COPY} from "@/lib/config/marketing";
+export function SiteFooter(){return <footer className="site-footer"><div><Link className="wordmark wordmark-footer" href="/"><span className="wordmark-mark" aria-hidden>LL</span><span>LedgerLift</span></Link><p>Recovery operations, with every dollar explained.</p></div><div className="footer-links"><Link href="/pricing">Pricing</Link><Link href="/security">Security</Link><span>Pilot access by invitation</span></div><p className="footer-fine">{MARKETING_COPY.amazonScope}: {MARKETING_COPY.amazonAvailability}. Marketplace support and recovery eligibility vary by account and current policy.</p></footer>}

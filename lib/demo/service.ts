@@ -1,8 +1,9 @@
-import type { DashboardQuery, LedgerLiftService, ScenarioId } from "../service/types";
+import type { ScenarioId } from "../service/types";
+import type { DemoDashboardQuery, DomainDemoService } from "./types";
 import { getScenarioDashboard } from "./queries";
-export class DemoLedgerLiftService implements LedgerLiftService {
+export class DemoLedgerLiftService implements DomainDemoService {
   private resets=new Map<ScenarioId,number>();
-  async getDashboard(scenario:ScenarioId):Promise<DashboardQuery>{
+  async getDashboard(scenario:ScenarioId):Promise<DemoDashboardQuery>{
     return getScenarioDashboard(scenario);
   }
   async reset(scenario:ScenarioId):Promise<void>{

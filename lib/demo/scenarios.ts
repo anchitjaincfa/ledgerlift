@@ -1,8 +1,9 @@
 import { usd } from "../domain/money";
-import type { ScenarioId, DashboardQuery } from "../service/types";
+import type { ScenarioId } from "../service/types";
+import type { DemoDashboardQuery } from "./types";
 export const DEMO_CLOCK="2026-10-13T16:00:00.000Z";
 export type DemoScenario=Readonly<{
-  id:ScenarioId;name:string;headline:string;description:string;dashboard:DashboardQuery;
+  id:ScenarioId;name:string;headline:string;description:string;dashboard:DemoDashboardQuery;
 }>;
 const activity=(id:string,title:string,detail:string,at:string,actor:string)=>({
   id,title,detail,at,actor,
