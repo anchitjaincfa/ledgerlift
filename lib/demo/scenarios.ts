@@ -16,7 +16,7 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
       metrics:[
         {label:"Recovered",value:usd(8000),delta:"+$80.00",tone:"good"},
         {label:"Managed fee",value:usd(1600),tone:"default"},
-        {label:"At risk",value:usd(12500),delta:"2 findings",tone:"warn"},
+        {kind:"count",label:"At-risk findings",value:1,delta:"1 finding",tone:"warn"},
       ],
       findings:[
         {id:"disc-happy-1",type:"Inbound shortage",marketplace:"Amazon US",
@@ -36,7 +36,7 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
         activity("act-h-1","Discrepancy detected","Inbound shortage matured into a claimable finding",
           "2026-10-08T09:00:00.000Z","Detection engine"),
       ],
-      atRiskCount:2,
+      atRiskCount:1,
     },
   },
   external_case:{
@@ -103,7 +103,7 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
       metrics:[
         {label:"Unattributed",value:usd(23100),tone:"warn"},
         {label:"Billable",value:usd(0)},
-        {label:"Rows needing review",value:usd(0),delta:"3 rows",tone:"warn"},
+        {kind:"count",label:"Rows needing review",value:1,delta:"1 row",tone:"warn"},
       ],
       findings:[
         {id:"disc-gap-1",type:"Removal lost",marketplace:"Amazon US",status:"claimable",
@@ -114,15 +114,15 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
       activities:[activity("act-g-1","Import quarantined",
         "Three report rows lack the identity needed for safe attribution",
         "2026-10-13T10:00:00.000Z","Import")],
-      atRiskCount:3,
+      atRiskCount:1,
     },
   },
   empty:{
     id:"empty",name:"Clean account",headline:"Nothing needs attention",
     description:"A verified account with no active discrepancies or claims.",
     dashboard:{scenario:"empty",metrics:[
-      {label:"Recovered",value:usd(0)},{label:"At risk",value:usd(0)},
-      {label:"Open claims",value:usd(0)}],
+      {label:"Recovered",value:usd(0)},{kind:"count",label:"At risk",value:0},
+      {kind:"count",label:"Open claims",value:0}],
       findings:[],claims:[],activities:[],atRiskCount:0},
   },
   oct_23_cliff:{
@@ -131,7 +131,7 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
     dashboard:{
       scenario:"oct_23_cliff",
       metrics:[
-        {label:"Due by Oct 23",value:usd(42700),delta:"4 findings",tone:"warn"},
+        {label:"Due by Oct 23",value:usd(42700),delta:"2 findings",tone:"warn"},
         {label:"Ready to file",value:usd(28600),tone:"good"},
         {label:"Needs evidence",value:usd(14100),tone:"warn"},
       ],
@@ -147,7 +147,7 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
       activities:[activity("act-c-1","Deadline risk escalated",
         "Four inbound findings must be resolved by Oct 23",
         "2026-10-13T16:00:00.000Z","Policy engine")],
-      atRiskCount:4,
+      atRiskCount:2,
     },
   },
 };

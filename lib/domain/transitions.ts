@@ -64,19 +64,30 @@ export const transitionDiscrepancy=(
   policyVersion:options.eligibility?.policyVersion??current.policyVersion,
   history:[...current.history,storedEvent]};
 };
+const marketplaceCaseEvents:readonly ClaimEventName[]=[
+ "marketplace_acknowledge","accept","deny",
+];
+const claimEventForReplay=(
+ current:ClaimCase,event:DomainEvent&{name:ClaimEventName},caseId?:string,
+):DomainEvent&{name:ClaimEventName}=>{
+ const carriesCase=marketplaceCaseEvents.includes(event.name);
+ const eventCaseId=carriesCase?(caseId??current.caseId):undefined;
+ return{...event,payload:eventCaseId
+  ?{...(event.payload??{}),caseId:eventCaseId}:event.payload};
+};
 export const transitionClaim=(
  current:ClaimCase,event:DomainEvent&{name:ClaimEventName},
  options:{caseId?:string}={},
 ):ClaimCase=>{
+ const storedEvent=claimEventForReplay(current,event,options.caseId);
+ if(assertUniqueEventId(current.history,storedEvent)==="duplicate")return current;
  if(options.caseId&&current.caseId&&options.caseId!==current.caseId)
   throw new Error("Marketplace caseId is immutable once set");
- if(options.caseId&&!["marketplace_acknowledge","accept","deny"].includes(event.name))
+ if(options.caseId&&!marketplaceCaseEvents.includes(event.name))
   throw new Error("caseId can only be set by a marketplace outcome");
  const caseId=options.caseId??current.caseId;
- if(["marketplace_acknowledge","accept","deny"].includes(event.name)&&!caseId)
+ if(marketplaceCaseEvents.includes(event.name)&&!caseId)
   throw new Error(event.name+" requires caseId");
- const storedEvent={...event,payload:caseId?{...(event.payload??{}),caseId}:event.payload};
- if(assertUniqueEventId(current.history,storedEvent)==="duplicate")return current;
  const next=claimTransitions[current.status][event.name];
  if(!next)throw new Error("Cannot "+event.name+" from claim status "+current.status);
  return{...current,status:next,caseId,
@@ -88,10 +99,7 @@ export const transitionClaimLifecycle=(
  claim:ClaimCase,discrepancy:Discrepancy,
  event:DomainEvent&{name:ClaimEventName},options:{caseId?:string}={},
 ):{claim:ClaimCase;discrepancy:Discrepancy}=>{
- const replayCaseId=options.caseId??claim.caseId;
- const replayPayload:Readonly<Record<string,string>>|undefined=replayCaseId
-  ?{...(event.payload??{}),caseId:replayCaseId}:event.payload;
- const replayEvent={...event,payload:replayPayload};
+ const replayEvent=claimEventForReplay(claim,event,options.caseId);
  if(claim.history.some((item)=>item.id===event.id)){
   assertUniqueEventId(claim.history,replayEvent);
   return{claim,discrepancy};
