@@ -58,6 +58,7 @@ const cliffFindings: Finding[] = [
   { id: "F-1038", type: "Lost removal", marketplace: "Amazon US", status: "Ready to file", amount: usd(72400), deadline: "2026-10-18", sku: "OAK-TRAY-M", confidence: 94, reason: "Removal order shows no carrier delivery" },
   { id: "F-1036", type: "Inbound shortage", marketplace: "Amazon US", status: "Evidence needed", amount: usd(118900), deadline: "2026-10-20", sku: "WOOL-THROW-SG", confidence: 88, reason: "Receiving discrepancy needs BOL page two" },
   { id: "F-1032", type: "Return mismatch", marketplace: "Amazon US", status: "Ready to file", amount: usd(55800), deadline: "2026-10-22", sku: "STONE-BOWL-2", confidence: 96, reason: "Returned ASIN does not match refunded item" },
+  { id: "F-1029", type: "Warehouse loss", marketplace: "Amazon US", status: "Ready to file", amount: usd(69600), deadline: "2026-10-23", sku: "RATTAN-BSK-L", confidence: 92, reason: "Inventory adjustment has no reimbursement event" },
 ];
 
 export const scenarioData: Record<ScenarioId, DashboardQuery> = {
