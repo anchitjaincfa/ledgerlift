@@ -4,7 +4,7 @@
 
 Maintain a current roster for incident commander, security, product, engineering, recovery operations, accounting, legal/privacy, marketplace policy, and seller contact.
 
-- **SEV-0:** active cross-tenant exposure, credential compromise, unauthorized filing, or material integrity loss. Stop affected processing immediately.
+- **SEV-0:** active cross-tenant exposure, credential or managed-operator compromise, unauthorized filing, or material integrity loss. Stop affected processing immediately.
 - **SEV-1:** systematic incorrect candidates, duplicate filing, wrong billing, or blocked critical workflow.
 - **SEV-2:** isolated case error or degraded non-critical operation.
 - **SEV-3:** cosmetic defect or documentation issue.
@@ -30,6 +30,10 @@ Freeze the affected candidate and rule version. Search for the same stable ident
 ## Reconciliation and billing
 
 Ingest the approved source ledger/report, then review unmatched and ambiguous items. Validate account, currency, posting date, amount, category, chronology, case ID, and affected identifiers. Automatic reimbursement and inventory reinstatement must never enter the 20% fee base. An invoice preview requires accountant approval. A later reversal reopens the match and creates an auditable credit according to signed terms.
+
+## Compromised managed operator
+
+Immediately pause filing, disable the named Seller Central access and active sessions, preserve the relevant LedgerLift and marketplace audit trail, identify cases viewed/submitted/changed, and notify the seller plus security, legal, and marketplace-policy owners. Do not use another person's credentials to investigate. Review adjacent filings and require fresh named authorization, MFA, access review, and incident-commander approval before resuming. Offboarding evidence is mandatory.
 
 ## Security/privacy incident
 

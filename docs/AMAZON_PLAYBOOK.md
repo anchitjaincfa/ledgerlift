@@ -7,7 +7,7 @@
 
 Before handling real data, confirm signed seller authorization, permitted services, marketplace/account identifiers, allowed report periods, retention terms, and named approvers. Before every filing, open the current Seller Central policy and account-specific notice. Record the URL, access date, policy version or snapshot, category, eligibility window, and required evidence.
 
-Never share seller credentials. The operator uses the seller-approved access method and follows Amazon's current roles and case-submission rules.
+Never share seller credentials. Before filing, each operator must have a named least-privilege Seller Central account with MFA, current seller authorization, recurring access review, and immediate offboarding. A suspected compromised operator pauses filing and triggers the SEV-0 runbook.
 
 ## Intake checklist
 
@@ -51,7 +51,7 @@ Outcomes are not all cash:
 - **posted cash reimbursement:** candidate for attribution and billing;
 - **retroactive fee credit:** candidate for attribution and billing;
 - **inventory reinstatement:** resolved, excluded from contingency fee;
-- **automatic reimbursement:** excluded from contingency fee;
+- **automatic reimbursement:** always excluded from contingency fee, without exception;
 - **denied/closed/no value:** no fee;
 - **partial or ambiguous:** accountant review;
 - **reversal:** reopen reconciliation and create a billing credit under the signed terms.

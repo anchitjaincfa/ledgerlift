@@ -30,8 +30,10 @@ All Stage 1 gates plus:
 - [ ] Counsel approves representation, communications, authorization, and marketplace terms.
 - [ ] Seller designates who may approve and who submits.
 - [ ] Operations completes supervised filing rehearsal and duplicate-conflict drill.
+- [ ] Mandatory analyst, seller approver, operator, and accountant separation of duties is enforced.
 - [ ] Every enabled category has current policy source, eligibility tests, evidence minimums, and disable switch.
-- [ ] MFA and privileged-access controls pass.
+- [ ] Every managed operator uses a named least-privilege Seller Central account with MFA; shared credentials are prohibited.
+- [ ] Operator access review, session revocation, immediate offboarding, and compromised-operator response pass a drill.
 - [ ] Incident tabletop and evidence-integrity test pass.
 - [ ] Daily deadlines, queue limits, escalation, and kill switch have named owners.
 
@@ -41,7 +43,7 @@ All Stage 2 gates plus:
 
 - [ ] Accounting approves revenue recognition, sales-tax treatment, invoice language, credit/reversal handling, and ledger mapping.
 - [ ] Commercial terms define attribution window, chronology, dispute process, currency, taxes, and termination.
-- [ ] Automatic reimbursement and inventory-reinstatement exclusions pass a sample audit.
+- [ ] The unconditional automatic-reimbursement and inventory-reinstatement exclusions pass a sample audit.
 - [ ] End-to-end dry run traces case → approval → filing → source posting → invoice line → reversal credit.
 - [ ] Seller can inspect and dispute invoice preview before issuance.
 - [ ] Self-File entitlement and cancellation behavior are tested separately.

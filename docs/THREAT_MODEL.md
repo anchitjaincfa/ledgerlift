@@ -20,6 +20,7 @@ External attacker, malicious or compromised tenant user, over-privileged employe
 | Duplicate or ineligible filing | same loss represented in two reports | stable identity; conflict queries; prior-outcome checks; seller approval; final pre-submit checklist |
 | Privilege escalation | analyst issues invoice or admin reads tenant | deny-by-default roles; server-side checks; step-up auth; time-bound support access; privileged audit alerts |
 | Session/token theft | browser session or future SP-API refresh token stolen | secure cookies; MFA for privileged roles; token vault; rotation/revocation; no tokens in logs or client storage |
+| Compromised managed operator | attacker or former operator uses Seller Central access to file, view, or alter cases | named least-privilege account; MFA; no shared credentials; recurring access review; immediate offboarding; session revocation; filing anomaly alert; seller and incident escalation |
 | Outcome spoofing | fake screenshot or mismatched posting | prefer source report evidence; require posting identifiers/date/amount; accountant review for ambiguity |
 | Billing manipulation | automatic reimbursement attributed to LedgerLift | exclusion checks; filing chronology; source lineage; preview; seller dispute window; reversal credits |
 | Dependency/CI compromise | malicious package or workflow exfiltrates data | lockfile; least-privilege CI token; dependency review; pinned actions; secret scanning; protected production deploy |
@@ -38,6 +39,12 @@ Document purpose and lawful basis with counsel; minimize fields; identify proces
 - Mining marketplace data for unrelated analytics: purpose limitation and approved metric allow-list.
 - Using support impersonation to bypass approvals: no shared credentials; independent verification and audited access.
 - Re-identifying data in demos: synthetic fixtures only.
+
+## Managed Seller Central operator access
+
+Before managed filing, each operator must use a named, least-privilege Seller Central account with MFA. Shared seller credentials are prohibited. The seller and LedgerLift operations owner approve access; security reviews active access on a defined cadence and after any role change. Offboarding revokes the account/session immediately and records evidence.
+
+A suspected compromised operator is SEV-0: pause filing, revoke access and sessions, preserve the audit trail, identify cases viewed or changed, notify the seller and security/legal owners, follow Amazon's approved correction path, and require fresh authorization before resuming. Role separation between analyst, seller approver, operator, and accountant is mandatory.
 
 ## Security verification
 

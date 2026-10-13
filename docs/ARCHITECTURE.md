@@ -38,7 +38,7 @@ Every arrow carries tenant, actor/job, correlation, source, and version context.
 - Browser to application: authenticated and authorized requests; uploads use narrow, expiring grants.
 - Application to object store/database/queue: workload identity and tenant-aware access.
 - Worker to untrusted file: isolated parser with resource and formula-injection controls.
-- LedgerLift to Amazon: manual export for the operational pilot; any API uses OAuth, least-privilege roles, token encryption, rotation, and revocation.
+- LedgerLift to Amazon: manual export for the gated pilot; any API uses OAuth, least-privilege roles, token encryption, rotation, and revocation.
 - Product to billing export: accountant approval and exact case/posting lineage.
 - Support/admin to tenant: time-bound access with purpose, approval, and audit record.
 

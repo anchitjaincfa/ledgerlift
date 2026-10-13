@@ -22,7 +22,7 @@ LedgerLift converts seller-provided Amazon US FBA CSV exports into explainable c
 
 ## Pilot scope
 
-### Operational
+### Pilot — onboarding; filing and billing gated
 
 - Amazon US FBA CSV/manual import.
 - Schema validation, file fingerprinting, period checks, and import diagnostics.
@@ -64,7 +64,7 @@ LedgerLift converts seller-provided Amazon US FBA CSV exports into explainable c
 
 ### Review, filing, and outcomes
 
-- Enforce role separation for analyst recommendation, seller approval, and submission where staffing permits.
+- Enforce mandatory separation of duties: analyst recommendation, seller approval, named operator submission, and accountant invoice approval.
 - Require an approval artifact covering amount, category, evidence, and policy version.
 - Prevent filing when evidence is incomplete, approval expired, or a conflicting outcome exists.
 - Store Seller Central case identifiers and human-entered response evidence.
@@ -75,7 +75,7 @@ LedgerLift converts seller-provided Amazon US FBA CSV exports into explainable c
 ### Commercial behavior
 
 - Managed Recovery: 20% only on attributable posted cash and retroactive fee credits under signed pilot terms.
-- Exclude automatic reimbursements and inventory reinstatements.
+- Unconditionally exclude automatic reimbursements and inventory reinstatements.
 - Self-File: $49 per packet or $99/month pilot; seller files and follows up.
 - Show invoice preview by case and source posting; require accounting approval before issuance.
 - Never present the calculator range as expected recovery or a guarantee.

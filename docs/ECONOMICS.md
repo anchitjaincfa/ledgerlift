@@ -13,20 +13,20 @@ Included fee-base outcomes:
 
 Excluded outcomes:
 
-- automatic reimbursement not caused by LedgerLift filing/work;
+- automatic reimbursement, without exception;
 - inventory reinstatement;
 - denied, unresolved, or zero-value cases;
 - value outside the signed attribution rules;
 - duplicates and previously recovered value.
 
-A later reversal creates a credit according to the pilot terms. Taxes, currency conversion, attribution windows, partial outcomes, termination, and dispute timing require contract and accounting approval.
+Published configuration defaults are a 6-month review window after closure, capped at 18 months after filing, and 12 months of reversal-credit tracking. Signed terms and accounting approval control. A later reversal creates a credit according to those terms. Taxes, currency conversion, partial outcomes, termination, and dispute timing require contract and accounting approval.
 
 ### Self-File pilot
 
 - $49 per generated packet, or
 - $99/month pilot subscription.
 
-The seller submits and follows up. There is no contingency fee for Self-File unless a separate signed agreement explicitly says otherwise.
+The seller chooses either $49 per packet or the $99/month pilot during onboarding; the options do not stack. The signed order form defines monthly packet allowance, term, and cancellation. The seller submits and follows up. There is no contingency fee for Self-File.
 
 ## Attribution test
 
@@ -44,19 +44,18 @@ Ambiguous matches stay unbilled.
 
 ## Invoice example
 
-A submitted case later matches $1,000 posted cash. The source evidence shows $200 was an automatic reimbursement and $800 followed the approved filing. Eligible attributable basis is $800; 20% fee is $160. If Amazon later reverses $300 of the attributable posting, the approved credit basis is $300 and the fee credit is $60, subject to signed terms.
+A submitted case later matches $1,000 posted cash. The source evidence shows $200 was an automatic reimbursement and $800 followed the approved filing. The automatic $200 is excluded without exception. Eligible attributable basis is $800; 20% fee is $160. If Amazon later reverses $300 of the attributable posting, the approved credit basis is $300 and the fee credit is $60, subject to signed terms.
 
-## Range calculator
+## Illustrative fee scenario
 
-The public calculator annualizes entered marketplace revenue and displays 0.3%–1.2% as a broad illustrative range:
+The public calculator does not estimate recovery. The visitor supplies a hypothetical amount of eligible attributable posted cash or retroactive fee credits for Amazon US FBA. It shows the configured 20% fee and seller net:
 
 ```text
-annualized revenue = entered revenue × (12 / entered months)
-low = annualized revenue × 0.003
-high = annualized revenue × 0.012
+illustrative fee = visitor-entered eligible value × 0.20
+seller net = visitor-entered eligible value − illustrative fee
 ```
 
-This is an assumption, not measured customer performance, expected value, claim eligibility, price quote, or guarantee. Actual value can be zero. Marketing must not turn the range into a testimonial or benchmark without substantiation.
+Automatic reimbursements and inventory reinstatements are unconditionally excluded. The scenario makes no claim about recoverability, eligibility, or customer performance. Signed terms, source-posting attribution, and accounting approval control.
 
 ## Unit economics model
 

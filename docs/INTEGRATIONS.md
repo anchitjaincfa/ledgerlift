@@ -4,10 +4,10 @@ The capability registry in code is the display source of truth. This document de
 
 | Marketplace/capability | Status | Meaning |
 |---|---|---|
-| Amazon US FBA CSV/manual import | Operational pilot | Seller exports approved files; LedgerLift validates and analyzes them |
-| Amazon detection/evidence | Operational pilot | Only enabled, versioned categories; human review required |
-| Amazon filing | Operator-led / import-only | No autonomous filing; activity recorded manually |
-| Amazon outcome matching/billing | Operational pilot | Conservative matching plus accountant approval |
+| Amazon US FBA CSV/manual import | Pilot — onboarding; filing and billing gated | Seller exports approved files; LedgerLift validates and analyzes them after applicable gates |
+| Amazon detection/evidence | Pilot — onboarding; filing and billing gated | Only enabled, versioned categories; human review required |
+| Amazon filing | Pilot — onboarding; filing and billing gated | Named operator only after seller approval and filing launch gates |
+| Amazon outcome matching/billing | Pilot — onboarding; filing and billing gated | Conservative matching; billing waits for accounting launch gates |
 | Amazon SP-API sync | Beta waitlist | No production promise until authorization and security gates pass |
 | Walmart workflows | Demo | Synthetic/sample data; no recovery commitment |
 | TikTok Shop | Planned | Research only |
@@ -15,7 +15,7 @@ The capability registry in code is the display source of truth. This document de
 
 ## Status definitions
 
-- **Operational pilot:** implemented path with explicit onboarding and launch gates; not general availability.
+- **Pilot — onboarding; filing and billing gated:** onboarding may begin for the manual-import path; no filing or billing until its documented approvals pass. This is not general availability.
 - **Import-only/operator-led:** LedgerLift prepares or records work, but a human acts in the marketplace.
 - **Beta waitlist:** design or restricted validation may exist; production availability is not promised.
 - **Demo:** product behavior with synthetic or representative data.
