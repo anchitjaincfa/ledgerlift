@@ -8,16 +8,20 @@ export function isScenarioId(value: string | undefined): value is ScenarioId {
   return scenarioOptions.some((option) => option.id === value);
 }
 
-export function getDemoSnapshot(scenario: ScenarioId): DashboardQuery {
+function snapshotFor(scenario: ScenarioId): DashboardQuery {
   return scenarioData[scenario];
 }
 
-/** The UI depends on this contract; only this adapter can access fixtures. */
+/** The route and client both consume this boundary; only the adapter can access fixtures. */
 export const demoLedgerLiftService: LedgerLiftService = {
   async getDashboard(scenario) {
-    return getDemoSnapshot(scenario);
+    return snapshotFor(scenario);
   },
   async reset(scenario) {
-    return getDemoSnapshot(scenario);
+    return snapshotFor(scenario);
   },
 };
+
+export function resolveFindingId(snapshot: DashboardQuery, requested: string | undefined): string | undefined {
+  return snapshot.findings.some((finding) => finding.id === requested) ? requested : snapshot.findings[0]?.id;
+}
