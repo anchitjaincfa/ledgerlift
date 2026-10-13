@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { demoNavigation, getDemoSnapshot, isScenarioId } from "../adapter";
 import { DemoApp } from "../demo-app";
-import type { DemoView } from "../fixtures";
+import type { DemoView } from "../../../lib/service/types";
 
 export function generateStaticParams() {
   return demoNavigation.filter((item) => item.view !== "dashboard").map((item) => ({ view: item.view }));
