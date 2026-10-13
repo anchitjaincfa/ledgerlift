@@ -88,13 +88,11 @@ const reconcile=(
     :entry.attribution.attributable
      ?"Payment held outside the deterministic claim limit"
      :entry.attribution.reason;
-  const assessment:FeeAssessment={
-   settlementId:id,itemKey:previous.itemKey,
-   attributableDelta:isTrigger?netDelta:usd(0),
-   feeDelta:isTrigger?feeDelta:usd(0),
-   cumulativeAttributable:usd(allocation.netMinor),cumulativeFee:nextFee,
-   attributable:isApplied,billable:isTrigger&&feeDelta.minor!==0,reason,
-  };
+  const assessment:FeeAssessment=isTrigger?{
+   settlementId:id,itemKey:previous.itemKey,attributableDelta:netDelta,
+   feeDelta,cumulativeAttributable:usd(allocation.netMinor),cumulativeFee:nextFee,
+   attributable:isApplied,billable:feeDelta.minor!==0,reason,
+  }:entry.assessment;
   nextRegistry[id]={...entry,attributionApplied:isApplied,assessment};
  }
  const state:FeeState={...previous,attributableNet:usd(allocation.netMinor),
@@ -111,8 +109,7 @@ export const assessManagedFee=(
  const prior=state.processedSettlements[settlement.id];
  if(prior&&prior.fingerprint!==fingerprint)
   throw new Error("Idempotency conflict for settlement "+settlement.id);
- if(prior&&prior.attributionApplied&&
-    JSON.stringify(prior.attribution)===JSON.stringify(attribution))
+ if(prior&&JSON.stringify(prior.attribution)===JSON.stringify(attribution))
   return{state,assessment:prior.assessment};
  if(attribution.attributable){
   const expected=(attribution.claimId??"")+":"+(settlement.fnsku??"");
