@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ScenarioId } from "../../lib/service/types";
-import { demoLedgerLiftService } from "./adapter";
+import { demoLedgerLiftService, resolveFindingId } from "./adapter";
 import { scenarioData, scenarios } from "./fixtures";
 
 const scenarioIds = scenarios.map((item) => item.id);
@@ -29,14 +29,34 @@ describe("demo scenario query contract", () => {
     expect(empty.metrics.every((item) => item.value.minor === 0)).toBe(true);
   });
 
-  it.each(scenarioIds)("reconciles %s headline metrics with detail rows", (scenario) => {
+  it.each(scenarioIds)("derives %s headline metrics from source rows", (scenario) => {
     const snapshot = scenarioData[scenario];
     const eligibleFindings = sum(snapshot.findings.filter((item) => item.eligible).map((item) => item.amount.minor));
-    const activeClaims = sum(snapshot.claims.filter((item) => item.status !== "Recovered").map((item) => item.amount.minor));
+    const activeClaims = sum(snapshot.claims.filter((item) => item.active).map((item) => item.amount.minor));
     const verifiedRecovery = sum(snapshot.recoveries.map((item) => item.approved.minor - item.reversed.minor));
     expect(metric(scenario, "recoverable")).toBe(eligibleFindings);
     expect(metric(scenario, "active_claims")).toBe(activeClaims);
     expect(metric(scenario, "recovered")).toBe(verifiedRecovery);
+  });
+
+  it.each(scenarioIds)("derives %s deadline counts and totals from eligible findings", (scenario) => {
+    const snapshot = scenarioData[scenario];
+    const eligible = snapshot.findings.filter((item) => item.eligible);
+    const atRisk = eligible.filter((item) => item.deadline >= "2026-10-13" && item.deadline <= "2026-10-23");
+    expect(snapshot.deadline.atRiskCount).toBe(atRisk.length);
+    expect(snapshot.deadline.onTrackCount).toBe(eligible.length - atRisk.length);
+    expect(snapshot.deadline.amountAtRisk.minor).toBe(sum(atRisk.map((item) => item.amount.minor)));
+  });
+
+  it.each(scenarioIds)("reconciles %s annual metric with chart points", (scenario) => {
+    const snapshot = scenarioData[scenario];
+    expect(sum(snapshot.recoverySeries.map((point) => point.amount.minor))).toBe(metric(scenario, "recovered"));
+  });
+
+  it("places the Sep 30 recovery in September", () => {
+    const series = scenarioData.happy_path.recoverySeries;
+    expect(series.find((point) => point.month === "Sep")?.amount.minor).toBe(264300);
+    expect(series.find((point) => point.month === "Oct")?.amount.minor).toBe(0);
   });
 
   it("reconciles fee, credit, billable base, and net proceeds", () => {
@@ -50,32 +70,43 @@ describe("demo scenario query contract", () => {
     }
   });
 
-  it("models external work as materially distinct and nonbillable", () => {
+  it("models a settled external case as recovered, inactive, and nonbillable", () => {
     const external = scenarioData.external_case;
     expect(external.claims).toHaveLength(1);
-    expect(external.claims[0].nonBillable).toBe(true);
+    expect(external.claims[0]).toMatchObject({ nonBillable: true, active: false });
+    expect(metric("external_case", "active_claims")).toBe(0);
+    expect(metric("external_case", "recovered")).toBe(48600);
     expect(external.recoveries[0]).toMatchObject({ billable: false, status: "External · nonbillable" });
     expect(external.recoveries[0].invoiceId).toBeUndefined();
     expect(external.billing?.total.minor).toBe(0);
   });
 
-  it("derives the six-item deadline cliff and exact amount", () => {
-    const cliff = scenarioData.oct_23_cliff;
-    const atRisk = cliff.findings.filter((item) => item.deadline <= "2026-10-23");
-    expect(atRisk).toHaveLength(6);
-    expect(cliff.deadline.atRiskCount).toBe(atRisk.length);
-    expect(cliff.deadline.amountAtRisk.minor).toBe(sum(atRisk.map((item) => item.amount.minor)));
-    expect(cliff.deadline.amountAtRisk.minor).toBe(565540);
+  it("suppresses unverifiable Sep 30 recovery and billing in the gap scenario", () => {
+    const gap = scenarioData.data_gaps;
+    expect(gap.recoveries).toEqual([]);
+    expect(gap.billing).toBeNull();
+    expect(metric("data_gaps", "recovered")).toBe(0);
+    expect(gap.recoverySeries.every((point) => point.amount.minor === 0)).toBe(true);
+    expect(gap.claims.some((claim) => claim.id === "CL-851")).toBe(false);
   });
 
-  it("keeps coverage-gap imports and activity consistent", () => {
+  it("derives the six-item cliff with eight eligible findings and two on track", () => {
+    const cliff = scenarioData.oct_23_cliff;
+    expect(cliff.findings.filter((item) => item.eligible)).toHaveLength(8);
+    expect(cliff.deadline).toMatchObject({ atRiskCount: 6, onTrackCount: 2, amountAtRisk: { minor: 565540 } });
+  });
+
+  it("derives coverage gap dates and count from missing import days", () => {
     const gap = scenarioData.data_gaps;
-    expect(gap.coverageGap?.days).toBe(14);
     expect(gap.imports[0].missingDays).toHaveLength(14);
+    expect(gap.coverageGap).toMatchObject({ days: 14, start: "2026-09-29", end: "2026-10-12", excludedAmount: { minor: 68240 } });
     expect(gap.imports[0].lastSuccessfulAt.startsWith("2026-09-28")).toBe(true);
-    expect(gap.imports[0].records.find((item) => item.status === "Failed")?.importedAt.startsWith("2026-10-12")).toBe(true);
     expect(gap.activities[0].title).toBe("Import failed");
-    expect(gap.deadline.atRiskCount).toBe(1);
+  });
+
+  it("resolves a dashboard finding query to the clicked row", () => {
+    expect(resolveFindingId(scenarioData.happy_path, "F-1042")).toBe("F-1042");
+    expect(resolveFindingId(scenarioData.happy_path, "unknown")).toBe("F-1048");
   });
 
   it.each(scenarioIds)("does not duplicate operator references in %s", (scenario) => {
