@@ -1,0 +1,1 @@
+export const PRICING={version:"2026-10-demo",managedRecoveryBps:2000,selfFilePacketUsd:49,selfFileMonthlyUsd:99,standingAuthorizationMinor:25000,weeklyAuthorizationCapMinor:250000,attributionMonthsAfterClosure:6,attributionMaximumMonthsAfterFiling:18,reversalCreditMonths:12} as const;
