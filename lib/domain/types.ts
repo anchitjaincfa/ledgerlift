@@ -53,6 +53,7 @@ export type FeeAssessment = Readonly<{
 }>;
 export type ProcessedSettlement = Readonly<{
   fingerprint: string; attributionApplied: boolean; assessment: FeeAssessment;
+  settlement: Settlement; attribution: Attribution;
 }>;
 export type FeeState = Readonly<{
   itemKey: string; attributableNet: Money; assessedFee: Money;
