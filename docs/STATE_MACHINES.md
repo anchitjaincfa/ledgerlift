@@ -16,13 +16,16 @@ stateDiagram-v2
   claimable --> self_resolved: self_resolve
   claimable --> suppressed: suppress
   claimable --> expired: expire
+  in_claim --> claimable: release_claim
   in_claim --> self_resolved: self_resolve
   in_claim --> rejected: reject
-  in_claim --> expired: expire
+  in_claim --> recovered: recover
 ~~~
 
-Terminal discrepancy states are self_resolved, suppressed, expired, and
-rejected. A discrepancy entering in_claim must reference a claim.
+Terminal discrepancy states are self_resolved, suppressed, expired, rejected,
+and recovered. A discrepancy entering in_claim must reference a claim. A
+pre-filing withdrawal releases it to claimable while the policy window remains
+open; after the deadline the linked lifecycle closes it as expired.
 
 ## Claim workflow
 

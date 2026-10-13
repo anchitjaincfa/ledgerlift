@@ -1,12 +1,16 @@
 import { feeFor, subtractMoney, usd } from "./money";
-import type { Attribution, FeeAssessment, FeeState, Settlement } from "./types";
+import type { Attribution, ClaimCase, FeeAssessment, FeeState, Settlement } from "./types";
 export const emptyFeeState=(itemKey:string):FeeState=>({
- itemKey,attributableNet:usd(0),assessedFee:usd(0),processedSettlements:{},
+ itemKey,attributableNet:usd(0),assessedFee:usd(0),attributableQuantity:0,processedSettlements:{},
+});
+export const feeStateForClaim=(claim:ClaimCase):FeeState=>({
+ ...emptyFeeState(claim.id+":"+claim.fnsku),claimQuantity:claim.quantity,
+ claimedAmountMinor:claim.claimedAmount.minor,
 });
 const settlementFingerprint=(value:Settlement):string=>JSON.stringify({
  kind:value.kind,amount:value.amount.minor,currency:value.amount.currency,
  caseId:value.caseId,fnsku:value.fnsku,quantity:value.quantity,
- sourceId:value.sourceId,reversesSettlementId:value.reversesSettlementId,
+ postedAt:value.postedAt,reversesSettlementId:value.reversesSettlementId,
 });
 const noChange=(state:FeeState,settlement:Settlement,reason:string):FeeAssessment=>({
  settlementId:settlement.id,itemKey:state.itemKey,attributableDelta:usd(0),
@@ -28,11 +32,20 @@ export const assessManagedFee=(
   if(!attribution.claimId||!settlement.fnsku||state.itemKey!==expected)
    throw new Error("Fee state itemKey does not match attributed claim item");
  }
- const nonbillable=!attribution.attributable||
+ const quantityDelta=settlement.kind==="cash_reversal"
+  ?-(settlement.quantity??0):(settlement.quantity??0);
+ const projectedQuantity=state.attributableQuantity+quantityDelta;
+ const projectedMinor=state.attributableNet.minor+
+  (settlement.kind==="cash_reversal"?-Math.abs(settlement.amount.minor):Math.abs(settlement.amount.minor));
+ const exceedsLimit=attribution.attributable&&(
+  (state.claimQuantity!==undefined&&projectedQuantity>state.claimQuantity)||
+  (state.claimedAmountMinor!==undefined&&projectedMinor>state.claimedAmountMinor));
+ const nonbillable=!attribution.attributable||exceedsLimit||
   settlement.kind==="automatic_reimbursement"||
   settlement.kind==="inventory_reinstatement";
  if(nonbillable){
-  const assessment=noChange(state,settlement,attribution.reason);
+  const assessment=noChange(state,settlement,exceedsLimit
+   ?"Settlement exceeds cumulative claim limit and requires review":attribution.reason);
   return{state:{...state,processedSettlements:{...state.processedSettlements,
    [settlement.id]:{fingerprint,attributionApplied:false,assessment}}},assessment};
  }
@@ -50,7 +63,9 @@ export const assessManagedFee=(
    :"Managed fee assessed on cumulative attributable posted cash",
  };
  const nextState:FeeState={itemKey:state.itemKey,attributableNet:nextAttributable,
-  assessedFee:nextFee,processedSettlements:{...state.processedSettlements,
+  assessedFee:nextFee,attributableQuantity:projectedQuantity,
+  claimQuantity:state.claimQuantity,claimedAmountMinor:state.claimedAmountMinor,
+  processedSettlements:{...state.processedSettlements,
    [settlement.id]:{fingerprint,attributionApplied:true,assessment}}};
  return{state:nextState,assessment};
 };

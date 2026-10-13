@@ -22,7 +22,10 @@ export const classifyImport=(
  row:ImportedTransaction,rules:readonly ImportRule[]=AMAZON_IMPORT_RULES,
 ):ImportRule|undefined=>{
  const type=row.transactionType.toLowerCase();
- return rules.find((rule)=>rule.report===row.report&&signMatches(rule,row.amountMinor)&&
+ const candidates=type.includes("reversal")
+  ?rules.filter((rule)=>rule.kind==="cash_reversal")
+  :rules.filter((rule)=>rule.kind!=="cash_reversal");
+ return candidates.find((rule)=>rule.report===row.report&&signMatches(rule,row.amountMinor)&&
   rule.typeIncludes.some((needle)=>type.includes(needle))&&
   (!rule.requireCaseId||Boolean(row.caseId))&&
   (!rule.requireItemIdentity||Boolean(row.fnsku&&row.quantity)));

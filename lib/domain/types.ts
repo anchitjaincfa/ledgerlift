@@ -56,6 +56,7 @@ export type ProcessedSettlement = Readonly<{
 }>;
 export type FeeState = Readonly<{
   itemKey: string; attributableNet: Money; assessedFee: Money;
+  attributableQuantity: number; claimQuantity?: number; claimedAmountMinor?: number;
   processedSettlements: Readonly<Record<string,ProcessedSettlement>>;
 }>;
 export type SourceReference = Readonly<{

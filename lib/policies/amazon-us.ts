@@ -9,7 +9,7 @@ export const AMAZON_US_WINDOWS:Readonly<Record<DiscrepancyKind,Window>>={
  customer_return:{maturityDays:45,deadlineDays:105,reverify:false},
  removal_lost:{maturityDays:15,deadlineDays:135,reverify:true},
 };
-const policyDate=(value:string):string=>{
+export const toAmazonUsPolicyDate=(value:string):string=>{
  if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
  const parsed=new Date(value);
  if(!Number.isFinite(parsed.getTime()))throw new Error("Invalid date: "+value);
@@ -35,7 +35,7 @@ export const evaluateAmazonUsEligibility=(
  discrepancy:Pick<Discrepancy,"kind"|"occurredAt">,asOf:string,
 ):Eligibility=>{
  const window=AMAZON_US_WINDOWS[discrepancy.kind];
- const occurred=policyDate(discrepancy.occurredAt);const current=policyDate(asOf);
+ const occurred=toAmazonUsPolicyDate(discrepancy.occurredAt);const current=toAmazonUsPolicyDate(asOf);
  const claimableOn=addDays(occurred,window.maturityDays);
  const naturalDeadline=addDays(occurred,window.deadlineDays);
  const deadline=discrepancy.kind==="inbound"&&

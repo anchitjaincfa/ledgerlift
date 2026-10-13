@@ -1,3 +1,4 @@
+import { toAmazonUsPolicyDate } from "../policies/amazon-us";
 import { assertUniqueEventId } from "./guards";
 import type {
  ClaimCase,ClaimEventName,ClaimStatus,Discrepancy,DiscrepancyEventName,
@@ -28,7 +29,6 @@ const claimTransitions:Readonly<
  awaiting_marketplace:{accept:"accepted",deny:"denied",withdraw:"withdrawn"},
  accepted:{},denied:{},withdrawn:{},
 };
-const dateOnly=(value:string):string=>value.slice(0,10);
 export const transitionDiscrepancy=(
  current:Discrepancy,event:DomainEvent&{name:DiscrepancyEventName},
  options:{claimId?:string;asOf?:string;eligibility?:EligibilityInput}={},
@@ -43,12 +43,18 @@ export const transitionDiscrepancy=(
  if(event.name==="become_claimable"){
   if(!options.eligibility||options.eligibility.phase!=="claimable")
    throw new Error("become_claimable requires claimable policy eligibility");
-  if(!options.asOf||dateOnly(options.asOf)>options.eligibility.deadline)
-   throw new Error("Cannot become claimable after the policy deadline");
+  if(!options.asOf||toAmazonUsPolicyDate(options.asOf)<options.eligibility.claimableOn||
+     toAmazonUsPolicyDate(options.asOf)>options.eligibility.deadline)
+   throw new Error("Cannot become claimable outside the policy window");
+ }
+ if(event.name==="expire"){
+  if(!options.asOf||!current.deadline||
+     toAmazonUsPolicyDate(options.asOf)<=current.deadline)
+   throw new Error("expire requires an asOf after the policy deadline");
  }
  if(next==="in_claim"){
   if(!options.claimId)throw new Error("open_claim requires claimId");
-  if(!options.asOf||!current.deadline||dateOnly(options.asOf)>current.deadline)
+  if(!options.asOf||!current.deadline||toAmazonUsPolicyDate(options.asOf)>current.deadline)
    throw new Error("open_claim requires an asOf within the policy deadline");
  }
  return{...current,status:next,claimId:event.name==="release_claim"?undefined:
@@ -82,12 +88,27 @@ export const transitionClaimLifecycle=(
  claim:ClaimCase,discrepancy:Discrepancy,
  event:DomainEvent&{name:ClaimEventName},options:{caseId?:string}={},
 ):{claim:ClaimCase;discrepancy:Discrepancy}=>{
+ const replayEvent={...event,payload:(options.caseId??claim.caseId)
+  ?{...(event.payload??{}),caseId:options.caseId??claim.caseId}:event.payload};
+ if(claim.history.some((item)=>item.id===event.id)){
+  assertUniqueEventId(claim.history,replayEvent);
+  return{claim,discrepancy};
+ }
  if(discrepancy.claimId!==claim.id)throw new Error("Claim and discrepancy are not linked");
  const wasPreFile=claim.status==="draft"||claim.status==="ready";
+ if(event.name==="file"&&(!discrepancy.deadline||
+    toAmazonUsPolicyDate(event.occurredAt)>discrepancy.deadline))
+  throw new Error("Cannot file after the policy deadline");
  const nextClaim=transitionClaim(claim,event,options);
- if(event.name==="withdraw"&&wasPreFile)
-  return{claim:nextClaim,discrepancy:transitionDiscrepancy(discrepancy,
-   {...event,name:"release_claim"})};
+ if(event.name==="withdraw"&&wasPreFile){
+  const released=transitionDiscrepancy(discrepancy,
+   {id:event.id+":release",name:"release_claim",occurredAt:event.occurredAt});
+  if(discrepancy.deadline&&toAmazonUsPolicyDate(event.occurredAt)>discrepancy.deadline)
+   return{claim:nextClaim,discrepancy:transitionDiscrepancy(released,
+    {id:event.id+":expire",name:"expire",occurredAt:event.occurredAt},
+    {asOf:event.occurredAt})};
+  return{claim:nextClaim,discrepancy:released};
+ }
  if(event.name==="deny")
   return{claim:nextClaim,discrepancy:transitionDiscrepancy(discrepancy,
    {...event,name:"reject"})};

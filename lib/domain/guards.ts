@@ -43,12 +43,17 @@ export const canAutoAttribute=(
  if(settlement.kind==="cash_reversal"){
   const linked=prior.find((item)=>item.settlementId===settlement.reversesSettlementId &&
     item.claimId===claim.id&&item.attributable);
-  if(!settlement.reversesSettlementId||!linked)
+  if(!settlement.reversesSettlementId)
    return{settlementId:settlement.id,claimId:claim.id,method:"unattributed",
-    attributable:false,reason:"Reversal must link to an attributable original settlement"};
+    attributable:false,reason:"Reversal must name its original settlement"};
+  if(linked?.method==="linked_reversal")
+   return{settlementId:settlement.id,claimId:claim.id,method:"unattributed",
+    attributable:false,reason:"A reversal cannot link to another reversal"};
   return{settlementId:settlement.id,claimId:claim.id,method:"linked_reversal",
    attributable:true,originSettlementId:settlement.reversesSettlementId,
-   reason:"Reversal linked to its attributable original settlement"};
+   reason:linked
+    ?"Reversal linked to its attributable original settlement"
+    :"Reversal identity accepted pending original settlement verification"};
  }
  if(!isCaseItemMatch(claim,settlement)||!settlement.quantity||
     settlement.quantity>claim.quantity)
