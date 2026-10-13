@@ -8,7 +8,6 @@ import {
   DEMO_TODAY,
   moneyDisplay,
   navigation,
-  scenarioData,
   scenarios,
   type DemoView,
 } from "./fixtures";
