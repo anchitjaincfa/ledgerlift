@@ -8,7 +8,7 @@ API sync improves freshness but adds authorization, token custody, rate limits, 
 
 ## Decision
 
-Use seller-provided Amazon US FBA CSV/manual import as the operational pilot path. Preserve report identity, period, export metadata, file hash, immutable source, validation result, and row lineage. Label SP-API sync beta and gate it separately.
+Use seller-provided Amazon US FBA CSV/manual import as the gated pilot path. Preserve report identity, period, export metadata, file hash, immutable source, validation result, and row lineage. Label SP-API sync beta and gate it separately.
 
 ## Consequences
 

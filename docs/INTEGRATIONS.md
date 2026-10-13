@@ -35,7 +35,7 @@ Before production sync:
 4. implement OAuth authorization, encrypted token storage, rotation, revocation, and offboarding;
 5. request least privilege and document every scope;
 6. handle rate limits, restricted data, report scheduling, encryption, retries, and deletion;
-7. validate against consenting live pilot accounts;
+7. validate against consenting gated-pilot accounts;
 8. pass penetration, tenant-isolation, log-redaction, and incident-response checks;
 9. update marketing labels only after release evidence is approved.
 
