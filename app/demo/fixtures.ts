@@ -5,6 +5,7 @@ import type {
   Claim,
   Connection,
   DashboardQuery,
+  DemoView,
   Finding,
   ImportSource,
   OperatorTask,
@@ -25,7 +26,6 @@ export const scenarios: ReadonlyArray<{ id: ScenarioId; label: string; note: str
   { id: "oct_23_cliff", label: "Oct 23 deadline cliff", note: "Six findings expire within ten days" },
 ];
 
-export type DemoView = "dashboard" | "findings" | "claims" | "recoveries" | "billing" | "imports" | "operator" | "settings";
 export const navigation: ReadonlyArray<{ view: DemoView; label: string; glyph: string }> = [
   { view: "dashboard", label: "Overview", glyph: "⌂" },
   { view: "findings", label: "Findings", glyph: "◇" },
