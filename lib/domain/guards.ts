@@ -7,12 +7,14 @@ export const assertIsoInstant = (value: string, label = "timestamp"): void => {
   if (!Number.isFinite(Date.parse(value))) throw new Error(label + " must be an ISO timestamp");
 };
 export const assertUniqueEventId = (
-  history: readonly { id: string; name: string }[],
-  event: { id: string; name: string },
+  history: readonly { id: string; name: string; occurredAt?: string; reason?: string }[],
+  event: { id: string; name: string; occurredAt?: string; reason?: string },
 ): "new" | "duplicate" => {
   const prior = history.find((item) => item.id === event.id);
   if (!prior) return "new";
-  if (prior.name !== event.name) throw new Error("Idempotency conflict for event " + event.id);
+  if (prior.name !== event.name || prior.occurredAt !== event.occurredAt ||
+      prior.reason !== event.reason)
+    throw new Error("Idempotency conflict for event " + event.id);
   return "duplicate";
 };
 export const isExactCaseItemQuantityMatch = (claim: ClaimCase, settlement: Settlement): boolean =>

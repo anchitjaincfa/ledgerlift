@@ -42,7 +42,8 @@ export type Attribution = Readonly<{
   attributable: boolean; reason: string;
 }>;
 export type FeeState = Readonly<{
-  itemKey: string; attributableNet: Money; assessedFee: Money; lastSettlementId?: string;
+  itemKey: string; attributableNet: Money; assessedFee: Money;
+  processedSettlementIds: readonly string[];
 }>;
 export type FeeAssessment = Readonly<{
   settlementId: string; itemKey: string; attributableDelta: Money; feeDelta: Money;
