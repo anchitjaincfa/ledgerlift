@@ -88,8 +88,10 @@ export const transitionClaimLifecycle=(
  claim:ClaimCase,discrepancy:Discrepancy,
  event:DomainEvent&{name:ClaimEventName},options:{caseId?:string}={},
 ):{claim:ClaimCase;discrepancy:Discrepancy}=>{
- const replayEvent={...event,payload:(options.caseId??claim.caseId)
-  ?{...(event.payload??{}),caseId:options.caseId??claim.caseId}:event.payload};
+ const replayCaseId=options.caseId??claim.caseId;
+ const replayPayload:Readonly<Record<string,string>>|undefined=replayCaseId
+  ?{...(event.payload??{}),caseId:replayCaseId}:event.payload;
+ const replayEvent={...event,payload:replayPayload};
  if(claim.history.some((item)=>item.id===event.id)){
   assertUniqueEventId(claim.history,replayEvent);
   return{claim,discrepancy};
