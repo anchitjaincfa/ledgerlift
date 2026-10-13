@@ -152,7 +152,7 @@ td small, .primary-cell small { display: block; margin-top: 4px; color: var(--mu
 .demo-root .button-light { border: 1px solid rgba(255,255,255,.34); background: white; color: var(--navy); }
 .filter-count { color: var(--muted); font-size: 9px; }
 .detail-drawer { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; margin-top: 17px; padding: 27px; border-radius: var(--radius); background: var(--navy); color: white; box-shadow: var(--shadow); }
-.detail-main > p:not(.demo-root .eyebrow) { max-width: 700px; color: #9db1a8; font-size: 10px; line-height: 1.6; }
+.detail-main > p:not(.eyebrow) { max-width: 700px; color: #9db1a8; font-size: 10px; line-height: 1.6; }
 .demo-root .evidence-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 25px; }
 .demo-root .evidence-grid > div { padding: 13px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: rgba(255,255,255,.04); }
 .demo-root .evidence-grid span, .demo-root .evidence-grid strong { display: block; }
@@ -189,7 +189,7 @@ td small, .primary-cell small { display: block; margin-top: 4px; color: var(--mu
 .claim-summary strong, .authorization-grid strong { margin-top: 5px; font-size: 10px; }
 .lineage-card { margin-bottom: 17px; padding: 27px; border-radius: 20px; background: var(--navy); color: white; box-shadow: var(--shadow); }
 .lineage-title { display: flex; justify-content: space-between; gap: 18px; }
-.lineage-title p:not(.demo-root .eyebrow) { margin-top: 7px; color: #8da59a; font-size: 9px; }
+.lineage-title p:not(.eyebrow) { margin-top: 7px; color: #8da59a; font-size: 9px; }
 .money-lineage { display: grid; grid-template-columns: 1fr auto 1fr auto 1.15fr; gap: 16px; align-items: center; margin: 28px 0; }
 .money-lineage > div { min-width: 0; padding: 17px; border: 1px solid rgba(255,255,255,.13); border-radius: 12px; }
 .money-lineage span, .money-lineage strong, .money-lineage small { display: block; }
@@ -215,7 +215,7 @@ td small, .primary-cell small { display: block; margin-top: 4px; color: var(--mu
 .event-list small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; }
 .billing-hero { display: grid; grid-template-columns: .8fr 1.4fr; gap: 35px; align-items: center; margin-bottom: 17px; padding: 30px; border-radius: 20px; background: linear-gradient(135deg, #103d30, var(--navy)); color: white; }
 .billing-hero h2 { color: var(--lime); font-size: 40px; }
-.billing-hero p:not(.demo-root .eyebrow) { margin: 6px 0 0; color: #91a99e; font-size: 9px; }
+.billing-hero p:not(.eyebrow) { margin: 6px 0 0; color: #91a99e; font-size: 9px; }
 .billing-formula { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 17px; border-radius: 12px; background: rgba(255,255,255,.07); font-size: 10px; }
 .billing-formula b { color: #7e9b8e; }
 .billing-formula strong { color: var(--lime); font-size: 14px; }
@@ -257,7 +257,7 @@ td small, .primary-cell small { display: block; margin-top: 4px; color: var(--mu
 .operator-avatar { display: grid; place-items: center; flex: 0 0 49px; height: 49px; border: 1px solid rgba(217,243,108,.4); border-radius: 14px; background: rgba(217,243,108,.1); color: var(--lime); font-weight: 900; }
 .operator-banner > div:nth-child(2) { flex: 1; }
 .operator-banner h2 { font-size: 19px; }
-.operator-banner p:not(.demo-root .eyebrow) { margin: 6px 0 0; color: #91a99e; font-size: 9px; line-height: 1.5; }
+.operator-banner p:not(.eyebrow) { margin: 6px 0 0; color: #91a99e; font-size: 9px; line-height: 1.5; }
 .queue-board { overflow: hidden; }
 .queue-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .queue-columns > div { min-height: 300px; padding: 12px; border-radius: 11px; background: #f3f5f1; }
@@ -284,7 +284,7 @@ td small, .primary-cell small { display: block; margin-top: 4px; color: var(--mu
 .authorization-grid { grid-template-columns: repeat(3, 1fr); margin: 17px 0; }
 .empty-state { min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 45px 20px; border: 1px dashed #c9d4ca; border-radius: var(--radius); background: rgba(255,255,255,.65); text-align: center; }
 .empty-icon { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 18px; border-radius: 18px; background: #e4f2e8; color: var(--green); font-size: 23px; }
-.empty-state > p:not(.demo-root .eyebrow) { max-width: 450px; margin: 9px 0 20px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.empty-state > p:not(.eyebrow) { max-width: 450px; margin: 9px 0 20px; color: var(--muted); font-size: 10px; line-height: 1.5; }
 .loading-state { min-height: 380px; display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
 .loading-state span { width: 9px; height: 9px; border-radius: 50%; background: var(--green); animation: pulse 1s infinite alternate; }
 .loading-state span:nth-child(2) { animation-delay: .2s; }
@@ -347,7 +347,7 @@ td small, .primary-cell small { display: block; margin-top: 4px; color: var(--mu
   .coverage-month i { height: 17px; }
   .operator-banner { align-items: flex-start; flex-wrap: wrap; }
   .operator-banner > div:nth-child(2) { flex-basis: calc(100% - 70px); }
-  .operator-banner .demo-root .button { margin-left: 65px; }
+  .demo-root .operator-banner .button { margin-left: 65px; }
   .import-row { grid-template-columns: auto 1fr auto; }
   .import-row > :last-child { grid-column: 2 / -1; justify-self: start; }
   .alert { align-items: flex-start; flex-wrap: wrap; }
@@ -369,11 +369,11 @@ td small, .primary-cell small { display: block; margin-top: 4px; color: var(--mu
 .billing-hero.nonbillable h2 { color: white; }
 .metric-label, .metric-delta, .date-card span, .alert p, .alert a, .subtle, th, td small, .primary-cell small,
 .status, .capability, .activity-list p, .activity-list small, .filter-count, .demo-root .evidence-grid span, .check-list,
-.claim-row small, .timeline li small, .claim-summary span, .authorization-grid span, .lineage-title p:not(.demo-root .eyebrow),
-.money-lineage span, .money-lineage small, .reversal-line p, .audit-proof p, .event-list small, .billing-hero p:not(.demo-root .eyebrow),
+.claim-row small, .timeline li small, .claim-summary span, .authorization-grid span, .lineage-title p:not(.eyebrow),
+.money-lineage span, .money-lineage small, .reversal-line p, .audit-proof p, .event-list small, .billing-hero p:not(.eyebrow),
 .fine-print, .source-brand p, .source-meta > div > span, .coverage-legend, .coverage-month > span,
-.import-row small, .operator-banner p:not(.demo-root .eyebrow), .task-id, .task-card p, .task-card footer,
-.connection-row > div:nth-child(2) span, .empty-state > p:not(.demo-root .eyebrow), .loading-state p { font-size: 10px; }
+.import-row small, .operator-banner p:not(.eyebrow), .task-id, .task-card p, .task-card footer,
+.connection-row > div:nth-child(2) span, .empty-state > p:not(.eyebrow), .loading-state p { font-size: 10px; }
 .demo-root .eyebrow, .panel-head a, .text-button, .centered, .live-dot, .activity-list strong, .primary-cell,
 .claim-row strong, .timeline li strong, .claim-summary strong, .authorization-grid strong, .reversal-line strong,
 .event-list strong, .promise-list strong, .source-meta strong, .import-row strong, .queue-columns h3,
