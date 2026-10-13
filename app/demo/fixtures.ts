@@ -1,11 +1,11 @@
-import { usd } from "@/lib/domain/money";
+import { usd } from "../../lib/domain/money";
 import type {
   Activity,
   Claim,
   DashboardQuery,
   Finding,
   ScenarioId,
-} from "@/lib/service/types";
+} from "../../lib/service/types";
 
 export const DEMO_TODAY = "2026-10-13";
 
