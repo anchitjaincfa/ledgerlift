@@ -1,5 +1,6 @@
 import type { Money } from "@/lib/domain/money";
 
+export type DemoView = "dashboard" | "findings" | "claims" | "recoveries" | "billing" | "imports" | "operator" | "settings";
 export type ScenarioId = "happy_path" | "external_case" | "disputes_reversals" | "data_gaps" | "empty" | "oct_23_cliff";
 export type MetricKey = "recoverable" | "active_claims" | "recovered" | "attention";
 export type Metric = { key: MetricKey; label: string; value: Money; delta: string; tone?: "default" | "good" | "warn" };
