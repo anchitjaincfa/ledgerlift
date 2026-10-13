@@ -47,7 +47,7 @@ export const parseMarketplaceCsv=(
   if(amountMinor===undefined)issues.push({row:sourceRow,field:"amount",message:"Invalid monetary amount",severity:"error"});
   if(quantity!==undefined&&(!Number.isSafeInteger(quantity)||quantity<=0))
    issues.push({row:sourceRow,field:"quantity",message:"Quantity must be positive",severity:"error"});
-  const rowIdentity=transactionId+":"+field(raw,"fnsku")+":"+sourceRow;
+  const rowIdentity=transactionId+":"+field(raw,"fnsku");
   if(seen.has(rowIdentity))issues.push({row:sourceRow,field:"transactionId",
    message:"Duplicate transaction item row",severity:"error"});
   seen.add(rowIdentity);

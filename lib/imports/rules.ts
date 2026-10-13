@@ -31,10 +31,10 @@ export const importToSettlement=(row:ImportedTransaction,rule:ImportRule):Settle
  if(!signMatches(rule,row.amountMinor))throw new Error("Import amount sign does not match rule");
  const minor=rule.kind==="cash_reversal"?-row.amountMinor:row.amountMinor;
  if(minor<0)throw new Error("Settlement amount must normalize to a positive magnitude");
- return{id:row.transactionId+":"+(row.fnsku??"none")+":"+row.sourceRow,
+ return{id:row.transactionId+":"+(row.fnsku??"none"),
   kind:rule.kind,marketplace:"amazon_us",postedAt:row.postedAt,amount:usd(minor),
   caseId:row.caseId,fnsku:row.fnsku,quantity:row.quantity,
   sourceId:row.fileChecksum+":"+row.sourceRow,
   reversesSettlementId:row.reversesTransactionId
-   ?row.reversesTransactionId+":"+(row.fnsku??"none")+":"+row.sourceRow:undefined};
+   ?row.reversesTransactionId+":"+(row.fnsku??"none"):undefined};
 };
