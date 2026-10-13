@@ -5,7 +5,11 @@ import { scenarioData, scenarios } from "./fixtures";
 
 const scenarioIds = scenarios.map((item) => item.id);
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
-const metric = (scenario: ScenarioId, key: string) => scenarioData[scenario].metrics.find((item) => item.key === key)?.value.minor;
+const metric = (scenario: ScenarioId, key: string) => {
+  const item = scenarioData[scenario].metrics.find((candidate) => candidate.key === key);
+  if (!item) return undefined;
+  return item.kind === "count" ? item.value : item.value.minor;
+};
 
 describe("demo scenario query contract", () => {
   it("keeps every supported scenario addressable through the service", async () => {
@@ -26,7 +30,7 @@ describe("demo scenario query contract", () => {
     expect(empty.recoverySeries).toEqual([]);
     expect(empty.connections).toEqual([]);
     expect(empty.deadline).toMatchObject({ atRiskCount: 0, onTrackCount: 0, amountAtRisk: { minor: 0 } });
-    expect(empty.metrics.every((item) => item.value.minor === 0)).toBe(true);
+    expect(empty.metrics.every((item) => item.kind === "count" ? item.value === 0 : item.value.minor === 0)).toBe(true);
   });
 
   it.each(scenarioIds)("derives %s headline metrics from source rows", (scenario) => {
