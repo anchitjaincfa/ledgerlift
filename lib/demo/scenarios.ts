@@ -16,11 +16,11 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
       metrics:[
         {label:"Recovered",value:usd(8000),delta:"+$80.00",tone:"good"},
         {label:"Managed fee",value:usd(1600),tone:"default"},
-        {kind:"count",label:"At-risk findings",value:1,delta:"1 finding",tone:"warn"},
+        {kind:"count",label:"At-risk findings",value:0,delta:"Recovered",tone:"good"},
       ],
       findings:[
         {id:"disc-happy-1",type:"Inbound shortage",marketplace:"Amazon US",
-          status:"in_claim",amount:usd(8000),deadline:"2026-10-23",sku:"FNSKU-HAPPY",
+          status:"recovered",amount:usd(8000),deadline:"2026-10-23",sku:"FNSKU-HAPPY",
           confidence:0.99,reason:"Shipment received one unit short"},
       ],
       claims:[
@@ -36,7 +36,7 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
         activity("act-h-1","Discrepancy detected","Inbound shortage matured into a claimable finding",
           "2026-10-08T09:00:00.000Z","Detection engine"),
       ],
-      atRiskCount:1,
+      atRiskCount:0,
     },
   },
   external_case:{
@@ -112,7 +112,7 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
       ],
       claims:[],
       activities:[activity("act-g-1","Import quarantined",
-        "Three report rows lack the identity needed for safe attribution",
+        "One report row lacks the identity needed for safe attribution",
         "2026-10-13T10:00:00.000Z","Import")],
       atRiskCount:1,
     },
@@ -145,7 +145,7 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
       ],
       claims:[],
       activities:[activity("act-c-1","Deadline risk escalated",
-        "Four inbound findings must be resolved by Oct 23",
+        "Two inbound findings must be resolved by Oct 23",
         "2026-10-13T16:00:00.000Z","Policy engine")],
       atRiskCount:2,
     },

@@ -1,10 +1,12 @@
 import { describe,expect,it } from "vitest";
 import { demoScenarios } from "../../lib/demo/scenarios";
+const unresolved=new Set(["candidate","maturing","claimable","in_claim"]);
 describe("demo scenario consistency",()=>{
- it("matches at-risk counts to visible findings",()=>{
-  for(const scenario of Object.values(demoScenarios))
-   expect(scenario.dashboard.atRiskCount,scenario.id)
-    .toBe(scenario.dashboard.findings.length);
+ it("counts only visible unresolved deadline-risk findings",()=>{
+  for(const scenario of Object.values(demoScenarios)){
+   const expected=scenario.dashboard.findings.filter((finding)=>unresolved.has(finding.status)).length;
+   expect(scenario.dashboard.atRiskCount,scenario.id).toBe(expected);
+  }
  });
  it("uses count metrics for rows and claim counts",()=>{
   const metrics=Object.values(demoScenarios).flatMap((scenario)=>scenario.dashboard.metrics);
