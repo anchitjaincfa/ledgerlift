@@ -54,7 +54,8 @@ describe("demo scenario query contract", () => {
     const external = scenarioData.external_case;
     expect(external.claims).toHaveLength(1);
     expect(external.claims[0].nonBillable).toBe(true);
-    expect(external.recoveries[0]).toMatchObject({ billable: false, status: "External · nonbillable", invoiceId: undefined });
+    expect(external.recoveries[0]).toMatchObject({ billable: false, status: "External · nonbillable" });
+    expect(external.recoveries[0].invoiceId).toBeUndefined();
     expect(external.billing?.total.minor).toBe(0);
   });
 
