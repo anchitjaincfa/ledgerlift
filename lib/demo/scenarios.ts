@@ -103,7 +103,7 @@ export const demoScenarios:Readonly<Record<ScenarioId,DemoScenario>>={
       metrics:[
         {label:"Unattributed",value:usd(23100),tone:"warn"},
         {label:"Billable",value:usd(0)},
-        {label:"Rows needing review",value:usd(3),delta:"3 rows",tone:"warn"},
+        {label:"Rows needing review",value:usd(0),delta:"3 rows",tone:"warn"},
       ],
       findings:[
         {id:"disc-gap-1",type:"Removal lost",marketplace:"Amazon US",status:"claimable",
