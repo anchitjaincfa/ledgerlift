@@ -1,14 +1,17 @@
 import { notFound } from "next/navigation";
+import { demoNavigation, getDemoSnapshot, isScenarioId } from "../adapter";
 import { DemoApp } from "../demo-app";
-import { navigation, type DemoView } from "../fixtures";
+import type { DemoView } from "../fixtures";
 
 export function generateStaticParams() {
-  return navigation.filter((item) => item.view !== "dashboard").map((item) => ({ view: item.view }));
+  return demoNavigation.filter((item) => item.view !== "dashboard").map((item) => ({ view: item.view }));
 }
 
-export default async function DemoViewPage({ params }: { params: Promise<{ view: string }> }) {
+export default async function DemoViewPage({ params, searchParams }: { params: Promise<{ view: string }>; searchParams: Promise<{ scenario?: string }> }) {
   const { view } = await params;
-  const allowed = navigation.some((item) => item.view === view && item.view !== "dashboard");
+  const query = await searchParams;
+  const allowed = demoNavigation.some((item) => item.view === view && item.view !== "dashboard");
   if (!allowed) notFound();
-  return <DemoApp view={view as DemoView} />;
+  const scenario = isScenarioId(query.scenario) ? query.scenario : "happy_path";
+  return <DemoApp view={view as DemoView} initialSnapshot={getDemoSnapshot(scenario)} />;
 }
